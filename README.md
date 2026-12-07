@@ -6,6 +6,7 @@
 >
 > - 部署步骤与常用命令 → [docs/WIFI-BOX.md](docs/WIFI-BOX.md)
 > - 踩过的坑（USB 端点卡死、PulseAudio 僵尸、词表互斥…）→ [docs/PITFALLS.md](docs/PITFALLS.md)
+> - 能对它说什么（唤醒词 / 打断词 / 休眠与关机）→ [docs/VOICE-COMMANDS.md](docs/VOICE-COMMANDS.md)
 
 把一台 Linux 机器（树莓派、迷你主机、旧笔记本、容器）变成语音助手：喊一声「小智小智」就能对话，能打断、能连续聊，还能替你打开应用、调音量、截图识图。唤醒词可以换成「天猫精灵」「小爱同学」这些，不用重训模型。
 
