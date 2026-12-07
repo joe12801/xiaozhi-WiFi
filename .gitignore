@@ -1,0 +1,41 @@
+# 唤醒词模型（sherpa-onnx 中文 KWS，zipformer2）
+# 和 Android 版 app/src/main/assets/kws/ 下的是同一份，直接复用。
+# 这几个是运行必需的二进制依赖，随仓库一起提供以便开箱即用 —— 不要忽略它们。
+# 运行时生成的唤醒词表则是本地产物，忽略。
+models/kws/keywords.txt
+
+# 播报打断词用的独立模型目录：里面是指向 models/kws/*.onnx 的**绝对路径软链**，
+# 提交上去克隆到别的机器就是断链。运行时 barge_model_dir() 会自动重建。
+models/kws-barge/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 配置里有 token，别提交
+config.json
+*.local.json
+.env
+
+# 本机运维脚本：里面硬编码了目标设备地址和 root 密码，绝不能进公开仓库
+scripts/ssh_proxy.py
+scripts/jump_ssh.py
+
+# 改动前的源码备份（*.bak-barge / *.bak-sleep 之类）
+*.bak
+*.bak-*
+*.orig
+
+# 测试 / 临时产物
+.pytest_cache/
+.coverage
+htmlcov/
+*.wav
+/tmp/
+
+# 唤醒应答音（greet1~3.wav）是运行必需的二进制依赖。
+# 必须放在 *.wav 之后 —— git 的忽略规则是最后一条匹配生效，写在前面会被覆盖。
+!models/greet/*.wav
